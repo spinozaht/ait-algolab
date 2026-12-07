@@ -1,6 +1,6 @@
 /** Éditeur de code professionnel (CodeMirror 6) avec numérotation, coloration et repères d'exécution. */
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
-import { EditorState, StateEffect, StateField, RangeSetBuilder, type Extension } from '@codemirror/state';
+import { Compartment, EditorState, StateEffect, StateField, RangeSetBuilder, type Extension } from '@codemirror/state';
 import {
   EditorView,
   keymap,
@@ -30,6 +30,7 @@ export interface CodeEditorHandle {
   getValue: () => string;
   setValue: (v: string) => void;
   cursorLine: () => number;
+  gotoLine: (line: number) => void;
 }
 
 interface Props {
@@ -108,6 +109,7 @@ export const CodeEditor = forwardRef<CodeEditorHandle, Props>(function CodeEdito
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const onChangeRef = useRef(onChange);
+  const roComp = useRef(new Compartment());
   onChangeRef.current = onChange;
 
   useEffect(() => {
@@ -133,8 +135,7 @@ export const CodeEditor = forwardRef<CodeEditorHandle, Props>(function CodeEdito
         marksField,
         arrowInput,
         editorTheme(fontSize),
-        EditorState.readOnly.of(readOnly),
-        EditorView.editable.of(!readOnly),
+        roComp.current.of([EditorState.readOnly.of(readOnly), EditorView.editable.of(!readOnly)]),
         EditorView.contentAttributes.of({ autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': 'Éditeur de pseudo-code' }),
         EditorView.lineWrapping,
         EditorView.updateListener.of((u) => {
@@ -148,7 +149,11 @@ export const CodeEditor = forwardRef<CodeEditorHandle, Props>(function CodeEdito
       view.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fontSize, readOnly]);
+  }, [fontSize]);
+
+  useEffect(() => {
+    view.current?.dispatch({ effects: roComp.current.reconfigure([EditorState.readOnly.of(readOnly), EditorView.editable.of(!readOnly)]) });
+  }, [readOnly]);
 
   // valeur contrôlée depuis l'extérieur (nouveau programme, import…)
   useEffect(() => {
@@ -199,6 +204,13 @@ export const CodeEditor = forwardRef<CodeEditorHandle, Props>(function CodeEdito
     setValue(s) {
       const v = view.current;
       if (v) v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: s } });
+    },
+    gotoLine(n) {
+      const v = view.current;
+      if (!v || n < 1 || n > v.state.doc.lines) return;
+      const line = v.state.doc.line(n);
+      v.dispatch({ selection: { anchor: line.to }, scrollIntoView: true });
+      v.focus();
     },
     cursorLine() {
       const v = view.current;

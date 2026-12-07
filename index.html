@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#013B83" />
+    <meta name="description" content="AIT AlgoLab : apprends l’algorithmique en français. Simulateur, mémoire dynamique, exécution pas à pas, exercices corrigés automatiquement. Application Android gratuite." />
+    <link rel="icon" type="image/svg+xml" href="./icons/logo.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <title>AIT AlgoLab · Télécharger l’application</title>
+    <script>
+      // Dans l'application Android, on va directement au simulateur.
+      if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) window.location.replace('./app/');
+    </script>
+  </head>
+  <body class="bg-[#EEF3FA] text-ink antialiased">
+    <header class="bg-ait-900 text-white">
+      <div class="mx-auto flex max-w-5xl items-center gap-3 px-5 py-4">
+        <img src="./icons/logo.svg" alt="" width="40" height="40" />
+        <div>
+          <div class="text-lg font-bold">AIT AlgoLab</div>
+          <div class="text-xs text-sky-200">by Azonips Institute of Technology</div>
+        </div>
+        <a href="./app/" class="ml-auto rounded-lg border border-white/30 px-3 py-2 text-sm font-medium hover:bg-white/10">Ouvrir la version web</a>
+      </div>
+      <div class="mx-auto grid max-w-5xl gap-8 px-5 pt-6 pb-12 md:grid-cols-[1.2fr_1fr] md:items-center">
+        <div>
+          <h1 class="text-3xl leading-tight font-bold sm:text-4xl">Apprendre, comprendre <span class="text-orange">et programmer.</span></h1>
+          <p class="mt-4 max-w-lg text-sky-100">
+            Écris tes algorithmes en pseudo-code français, exécute-les pas à pas et regarde la mémoire de l’ordinateur changer sous tes yeux. Gratuit, sans publicité et utilisable sans connexion Internet.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3" id="telecharger">
+            <a href="./AIT-AlgoLab.apk" download class="inline-flex items-center gap-2 rounded-lg bg-orange px-5 py-3 font-semibold text-white shadow hover:bg-orange-600">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              Télécharger pour Android (APK)
+            </a>
+            <button id="pwa-install" hidden class="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 font-semibold text-ait-900 hover:bg-sky-50">Installer depuis le navigateur</button>
+          </div>
+          <p class="mt-3 text-xs text-sky-200" id="apk-info">Android 7.0 ou plus récent · environ 5 Mo</p>
+        </div>
+        <div class="rounded-xl bg-[#0B1220] p-4 font-mono text-sm leading-6 text-slate-200 shadow-lg">
+          <div><span class="text-sky-300">Algorithme</span> Decouverte</div>
+          <div class="mt-2"><span class="text-sky-300">Variables</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;a, b : <span class="text-emerald-300">entier</span>;</div>
+          <div class="mt-2"><span class="text-sky-300">Début</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;a <span class="font-bold text-orange">←</span> <span class="text-amber-200">2</span>;</div>
+          <div class="rounded bg-orange/20">&nbsp;&nbsp;&nbsp;&nbsp;b <span class="font-bold text-orange">←</span> a + <span class="text-amber-200">3</span>;</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-violet-300">Afficher</span>(<span class="text-lime-300">"b = "</span>, b);</div>
+          <div><span class="text-sky-300">Fin</span></div>
+          <div class="mt-3 border-t border-white/10 pt-3 font-sans text-xs text-slate-400">L’ordinateur récupère la valeur actuelle de a : 2. Il calcule 2 + 3 = 5. Il range 5 dans b.</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-5 py-10">
+      <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="card p-5"><h2 class="font-semibold text-ait-900">Simulateur en français</h2><p class="mt-1 text-sm text-slate-600">Lire, Afficher, Si, Pour, TantQue… avec un bouton <b class="text-orange">←</b> toujours à portée de doigt.</p></div>
+        <div class="card p-5"><h2 class="font-semibold text-ait-900">Mémoire dynamique</h2><p class="mt-1 text-sm text-slate-600">Chaque variable est une case : tu vois sa valeur, son type et son ancienne valeur changer.</p></div>
+        <div class="card p-5"><h2 class="font-semibold text-ait-900">Exécution pas à pas</h2><p class="mt-1 text-sm text-slate-600">Avance ligne par ligne avec une explication simple de ce que fait l’ordinateur.</p></div>
+        <div class="card p-5"><h2 class="font-semibold text-ait-900">65 exercices corrigés</h2><p class="mt-1 text-sm text-slate-600">Ton programme est testé automatiquement avec plusieurs jeux de données, plus 8 projets pratiques.</p></div>
+        <div class="card p-5"><h2 class="font-semibold text-ait-900">Variable Quest</h2><p class="mt-1 text-sm text-slate-600">7 mini-jeux pour maîtriser les variables, la mémoire et la syntaxe.</p></div>
+        <div class="card p-5"><h2 class="font-semibold text-ait-900">Fonctionne hors ligne</h2><p class="mt-1 text-sm text-slate-600">Une fois installée, l’application n’a plus besoin d’Internet. Ta progression reste sur ton téléphone.</p></div>
+      </section>
+
+      <section class="card mt-8 p-6">
+        <h2 class="text-xl font-bold text-ait-900">Comment installer l’application sur Android</h2>
+        <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-700">
+          <li>Appuie sur <b>« Télécharger pour Android (APK) »</b>. Si le navigateur affiche un avertissement, choisis <b>Télécharger quand même</b>.</li>
+          <li>Ouvre le fichier <b>AIT-AlgoLab.apk</b> depuis la notification de téléchargement ou l’application <b>Fichiers</b>.</li>
+          <li>Android peut demander d’autoriser l’installation d’applications inconnues : appuie sur <b>Paramètres</b>, active <b>Autoriser cette source</b>, puis reviens en arrière.</li>
+          <li>Appuie sur <b>Installer</b>. L’icône AIT AlgoLab apparaît avec tes autres applications.</li>
+        </ol>
+        <p class="mt-4 text-sm text-slate-600">
+          Pas de place pour l’APK ? Ouvre la <a class="font-medium text-ait-700 underline" href="./app/">version web</a> dans Chrome, puis menu ⋮ → <b>Ajouter à l’écran d’accueil</b> (ou <b>Installer l’application</b>). Elle fonctionne aussi hors connexion.
+        </p>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+      AIT AlgoLab · Azonips Institute of Technology · Conçu par Ingénieur Louis M. Georges Spinoza Silé
+    </footer>
+
+    <script type="module" src="./src/landing.ts"></script>
+  </body>
+</html>
