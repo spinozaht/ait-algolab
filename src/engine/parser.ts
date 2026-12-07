@@ -168,7 +168,7 @@ class Parser {
     if (this.isKw('algorithme')) {
       const t = this.next();
       prog.line = t.line;
-      if (this.peek().type === 'ident' && this.peek().line === t.line) {
+      if ((this.peek().type === 'ident' || this.peek().type === 'keyword') && this.peek().line === t.line) {
         prog.name = this.next().raw;
       } else {
         this.report({

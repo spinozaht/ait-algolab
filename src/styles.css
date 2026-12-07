@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-ait-900: #013b83;
+  --color-ait-700: #0053ab;
+  --color-ait-500: #2f7bd6;
+  --color-ait-100: #dce8f7;
+  --color-ait-50: #eef3fa;
+  --color-orange: #fb6700;
+  --color-orange-600: #e25c00;
+  --color-orange-50: #fff1e6;
+  --color-ink: #0f1b2d;
+  --color-night-950: #0a1220;
+  --color-night-900: #0f1a2c;
+  --color-night-800: #16243a;
+  --color-night-700: #22334f;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-ait-50 text-ink antialiased dark:bg-night-950 dark:text-slate-100;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-night-700 dark:bg-night-900;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-ait-900 text-white hover:bg-ait-700;
+  }
+  .btn-orange {
+    @apply btn bg-orange text-white hover:bg-orange-600;
+  }
+  .btn-ghost {
+    @apply btn text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-night-800;
+  }
+  .btn-outline {
+    @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 dark:border-night-700 dark:bg-night-900 dark:text-slate-100 dark:hover:bg-night-800;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-ait-700 focus:ring-2 focus:ring-ait-100 dark:border-night-700 dark:bg-night-800 dark:focus:ring-night-700;
+  }
+  .prose-algo p {
+    @apply my-2 leading-relaxed;
+  }
+  .prose-algo ul {
+    @apply my-2 list-disc space-y-1 pl-5;
+  }
+  .prose-algo ol {
+    @apply my-2 list-decimal space-y-1 pl-5;
+  }
+  .prose-algo code {
+    @apply rounded bg-ait-100 px-1 py-0.5 font-mono text-[0.85em] text-ait-900 dark:bg-night-700 dark:text-sky-200;
+  }
+  .prose-algo strong {
+    @apply font-semibold text-ait-900 dark:text-sky-200;
+  }
+}
+
+/* Coloration syntaxique (éditeur et extraits statiques) */
+.tok-kw {
+  color: #7cb7ff;
+  font-weight: 600;
+}
+.tok-type {
+  color: #4ec9b0;
+}
+.tok-str {
+  color: #f9b872;
+}
+.tok-num {
+  color: #c5a5ff;
+}
+.tok-com {
+  color: #7d8ba1;
+  font-style: italic;
+}
+.tok-arrow {
+  color: #fb6700;
+  font-weight: 700;
+}
+.tok-op {
+  color: #e6edf6;
+}
+.tok-io {
+  color: #ffd866;
+}
+
+/* Lignes d'exécution dans l'éditeur */
+.cm-exec-current {
+  background: rgba(251, 103, 0, 0.22) !important;
+  box-shadow: inset 3px 0 0 #fb6700;
+}
+.cm-exec-next {
+  background: rgba(47, 123, 214, 0.18) !important;
+  box-shadow: inset 3px 0 0 #2f7bd6;
+}
+.cm-exec-error {
+  background: rgba(239, 68, 68, 0.2) !important;
+  box-shadow: inset 3px 0 0 #ef4444;
+}
+
+@keyframes flash {
+  0% {
+    background-color: rgba(251, 103, 0, 0.55);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.flash {
+  animation: flash 1.2s ease-out;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash {
+    animation: none;
+  }
+}
