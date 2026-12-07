@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AIT AlgoLab</string>
+    <string name="title_activity_main">AIT AlgoLab</string>
+    <string name="package_name">com.azonips.aitalgolab</string>
+    <string name="custom_url_scheme">com.azonips.aitalgolab</string>
+</resources>

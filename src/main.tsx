@@ -15,6 +15,17 @@ import { isNative } from '@/lib/platform';
 
 listenInstallPrompt();
 
+// Bouton « retour » d'Android : revient à la page précédente, quitte l'application depuis l'accueil.
+if (isNative()) {
+  import('@capacitor/app').then(({ App: NativeApp }) =>
+    NativeApp.addListener('backButton', ({ canGoBack }) => {
+      const atHome = !window.location.hash || window.location.hash === '#/accueil';
+      if (canGoBack && !atHome) window.history.back();
+      else NativeApp.exitApp();
+    }),
+  );
+}
+
 if (!isNative() && 'serviceWorker' in navigator && import.meta.env.PROD) {
   // Le service worker est à la racine du site (../sw.js depuis app/) : il couvre la page de téléchargement et l'application.
   window.addEventListener('load', () => {
